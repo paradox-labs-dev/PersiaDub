@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پرشیا داب · PersiaDub</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="persian-mesh" aria-hidden="true"></div>
+    <div id="topAura" class="top-aura" aria-hidden="true"></div>
+
+    <!-- نوار ابزار بالا -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <rect x="1.2" y="1.2" width="33.6" height="33.6" rx="10" fill="url(#bgGrad)" stroke="url(#strokeGrad)" stroke-width="1.6"/>
+            <path d="M18 7.5L20.4 15.6L28.5 18L20.4 20.4L18 28.5L15.6 20.4L7.5 18L15.6 15.6L18 7.5Z" fill="url(#starGrad)"/>
+            <path d="M9.6 12.6C7.8 15.8 7.8 20.2 9.6 23.4" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M26.4 12.6C28.2 15.8 28.2 20.2 26.4 23.4" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="bgGrad" x1="2" y1="2" x2="34" y2="34">
+                <stop stop-color="#09112b"/>
+                <stop offset="1" stop-color="#142d8f"/>
+              </linearGradient>
+              <linearGradient id="strokeGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#1c39bb"/>
+              </linearGradient>
+              <linearGradient id="starGrad" x1="10" y1="8" x2="26" y2="28">
+                <stop stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">پرشیا داب</span>
+          <span class="brand-ver">PersiaDub v1.0</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="pipBtn" class="icon-btn" title="تصویر در تصویر (Alt+P)" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+            <rect x="11.5" y="10.5" width="8" height="6.5" rx="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+
+        <button id="openHlsBtn" class="icon-btn" title="دانلودر خودکار HLS" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="hlsBadge" class="count-badge hidden">0</span>
+        </button>
+
+        <button id="openApiBtn" class="icon-btn" title="کلید API جمنای" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span id="apiDot" class="mini-dot dot-warn"></span>
+        </button>
+
+        <button id="openSettingsBtn" class="icon-btn" title="تنظیمات" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <circle cx="9" cy="6" r="2" fill="currentColor"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <circle cx="15" cy="12" r="2" fill="currentColor"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+            <circle cx="11" cy="18" r="2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- نمای اصلی: دوبله زنده -->
+    <main id="viewMain" class="view">
+      <div class="orb-stage">
+        <button id="orbBtn" class="orb" type="button" aria-label="شروع یا توقف دوبله زنده">
+          <span class="orb-halo"></span>
+          <span class="orb-ring"></span>
+          <span class="orb-core">
+            <svg id="playIcon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <path d="M8.5 5.5v13l10.5-6.5-10.5-6.5z"/>
+            </svg>
+            <span id="waveAnim" class="wave hidden" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+          </span>
+        </button>
+
+        <div class="status-stack">
+          <div id="statusLabel" class="status-label">شروع دوبله زنده</div>
+          <div id="syncPill" class="sync-pill hidden">
+            <span class="sync-dot"></span>
+            <span id="syncText">قفل همگام</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="dock-row">
+          <select id="targetLang" class="dock-select" title="زبان دوبله">
+            <option value="fa" selected>فارسی</option>
+            <option value="en">انگلیسی</option>
+            <option value="ar">عربی</option>
+            <option value="tr">ترکی</option>
+            <option value="de">آلمانی</option>
+            <option value="fr">فرانسوی</option>
+            <option value="es">اسپانیایی</option>
+            <option value="ru">روسی</option>
+            <option value="ja">ژاپنی</option>
+            <option value="ko">کره‌ای</option>
+          </select>
+
+          <button id="subToggleBtn" class="dock-pill active" type="button" title="زیرنویس زنده فارسی روی ویدیو">
+            <span class="pill-led"></span>
+            <span>زیرنویس</span>
+          </button>
+
+          <button id="syncLockBtn" class="dock-pill active" type="button" title="قفل همگام‌سازی خودکار دوطرفه">
+            <span class="pill-led"></span>
+            <span>قفل سینک</span>
+          </button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-slider">
+          <span class="mix-title">صدای ویدیو</span>
+          <input type="range" id="origVolume" min="0" max="100" value="10" />
+          <span id="origVolLabel" class="mix-val">۱۰٪</span>
+        </div>
+      </div>
+
+      <div id="quickApiBar" class="quick-api-wrap hidden">
+        <div class="quick-api">
+          <input type="password" id="quickApiInput" placeholder="کلید API جمنای (AIza...)" dir="ltr" autocomplete="off" />
+          <button id="quickApiSave" class="mini-save" type="button" title="ذخیره کلید">✓</button>
+        </div>
+        <button class="guide-inline-btn" data-open-guide type="button">
+          چطور کلید API رایگان بگیرم؟ راهنمای گام‌به‌گام ↗
+        </button>
+      </div>
+
+      <div id="toastMsg" class="toast hidden"></div>
+    </main>
+
+    <!-- نمای دانلودر خودکار HLS -->
+    <section id="viewHls" class="view hidden">
+      <div class="subhead">
+        <button class="back-btn" data-back type="button">→ بازگشت</button>
+        <span>دانلودر خودکار HLS</span>
+        <button id="hlsRescanBtn" class="icon-mini" title="اسکن مجدد تب فعلی" type="button">↻</button>
+      </div>
+
+      <div id="hlsProgressCard" class="hls-progress hidden">
+        <div class="hls-prog-top">
+          <span id="hlsProgPhase" class="hls-prog-title">در حال دانلود...</span>
+          <span id="hlsProgPct" class="hls-prog-pct">۰٪</span>
+        </div>
+        <div class="hls-bar-track">
+          <div id="hlsBarFill" class="hls-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="hls-prog-foot">
+          <span id="hlsProgMeta" class="hls-prog-meta">۰ / ۰</span>
+          <button id="hlsCancelBtn" class="hls-cancel" type="button">لغو</button>
+        </div>
+      </div>
+
+      <div id="hlsQualityBox" class="panel-card hidden">
+        <div class="hls-q-head">
+          <span id="hlsQualityTitle">کیفیت‌های آماده دانلود</span>
+          <button id="hlsCloseQuality" class="back-btn" type="button">✕</button>
+        </div>
+        <div id="hlsQualityList" class="hls-q-grid"></div>
+      </div>
+
+      <div class="hls-list-head">
+        <span id="hlsScanStatus">استریم‌های شناسایی‌شده این تب</span>
+        <button id="hlsClearBtn" class="link-muted" type="button">پاک‌سازی</button>
+      </div>
+
+      <div id="hlsStreamList" class="hls-list"></div>
+      <div id="hlsToast" class="toast hidden"></div>
+    </section>
+
+    <!-- نمای کلید API -->
+    <section id="viewApi" class="view hidden">
+      <div class="subhead">
+        <button class="back-btn" data-back type="button">→ بازگشت</button>
+        <span>کلید API جمنای</span>
+      </div>
+
+      <div class="panel-card">
+        <div class="api-field">
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." dir="ltr" autocomplete="off" />
+          <button id="toggleEyeBtn" class="eye-btn" type="button" title="نمایش/مخفی">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <button id="saveApiBtn" class="btn-lapis" type="button">ذخیره کلید API</button>
+        <div class="panel-links">
+          <a class="studio-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
+            دریافت مستقیم از AI Studio ↗
+          </a>
+          <button class="guide-link-btn" data-open-guide type="button">
+            آموزش کامل استفاده و گرفتن کلید
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- نمای تنظیمات -->
+    <section id="viewSettings" class="view hidden">
+      <div class="subhead">
+        <button class="back-btn" data-back type="button">→ بازگشت</button>
+        <span>تنظیمات پرشیا داب</span>
+      </div>
+
+      <div class="panel-card">
+        <div class="compact-field">
+          <label for="voiceMode">صدای دوبلور</label>
+          <select id="voiceMode">
+            <option value="clone" selected>شبیه‌سازی صدای گوینده</option>
+            <option value="Kore">Kore</option>
+            <option value="Puck">Puck</option>
+            <option value="Zephyr">Zephyr</option>
+            <option value="Aoede">Aoede</option>
+            <option value="Fenrir">Fenrir</option>
+            <option value="custom">نام صدای دلخواه...</option>
+          </select>
+        </div>
+
+        <div id="customVoiceWrap" class="compact-field hidden">
+          <input type="text" id="customVoiceName" placeholder="نام صدا (مثلاً Leda یا Orus)" dir="ltr" />
+        </div>
+
+        <div class="dock-slider" style="padding: 2px 0;">
+          <span class="mix-title">صدای دوبله</span>
+          <input type="range" id="dubVolume" min="0" max="150" value="110" />
+          <span id="dubVolLabel" class="mix-val">۱۱۰٪</span>
+        </div>
+
+        <label class="mini-switch">
+          <span>فشرده‌سازی سکوت و سرعت هوشمند</span>
+          <input type="checkbox" id="adaptiveSync" checked />
+          <span class="sw"></span>
+        </label>
+
+        <label class="mini-switch">
+          <span>کاهش خودکار صدای اصلی حین دوبله</span>
+          <input type="checkbox" id="autoDuck" checked />
+          <span class="sw"></span>
+        </label>
+
+        <div class="compact-field">
+          <label for="systemInstruction">لحن یا واژه‌نامه (اختیاری)</label>
+          <input type="text" id="systemInstruction" placeholder="مثلاً: لحن محاوره‌ای و سریع" />
+        </div>
+
+        <button class="btn-outline-guide" data-open-guide type="button">
+          باز کردن صفحه راهنما و آموزش استفاده ↗
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

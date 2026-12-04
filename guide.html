@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راهنمای کامل پرشیا داب · PersiaDub</title>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- هدر خوش‌آمدگویی -->
+    <header class="hero">
+      <img src="assets/logo.svg" alt="لوگوی پرشیا داب" class="hero-logo" />
+      <div class="hero-badge">نسخه ۱.۰.۰ · Gemini 4 Live Translate</div>
+      <h1>به <span>پرشیا داب (PersiaDub)</span> خوش آمدید</h1>
+      <p class="hero-desc">
+        دوبله زنده و همگام یوتیوب به فارسی با حفظ صدای گوینده اصلی، زیرنویس زنده شیشه‌ای،
+        تصویر در تصویر (PiP) در تمام سایت‌ها و دانلودر خودکار استریم‌های HLS.
+      </p>
+    </header>
+
+    <!-- بخش ۱: آموزش دریافت و ثبت API Key -->
+    <section class="card highlight-card">
+      <div class="section-head">
+        <span class="step-pill">گام اول · ضروری</span>
+        <h2>چطور کلید API رایگان جمنای بگیریم؟</h2>
+      </div>
+
+      <ol class="steps-list">
+        <li>
+          <strong>وارد Google AI Studio شوید:</strong> روی دکمه زیر کلیک کنید و با حساب گوگل (Gmail) خود وارد شوید.
+          <div class="inline-actions">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              ورود به صفحه دریافت کلید Google AI Studio ↗
+            </a>
+          </div>
+        </li>
+        <li>
+          <strong>کلید جدید بسازید:</strong> روی دکمه آبی <code>Create API key</code> کلیک کنید و یک پروژه انتخاب کنید (یا اجازه دهید پروژه جدید ساخته شود).
+        </li>
+        <li>
+          <strong>کلید را کپی کنید:</strong> رشته‌ای که با <code>AIza...</code> شروع می‌شود را کپی کنید.
+        </li>
+        <li>
+          <strong>همین‌جا ذخیره کنید:</strong> کلید را در کادر زیر وارد کرده و دکمه ذخیره را بزنید (یا هر زمان از آیکون کلید <code>🔑</code> در بالای اکستنشن تغییر دهید).
+        </li>
+      </ol>
+
+      <div class="api-box">
+        <div class="api-box-head">
+          <span>ثبت مستقیم کلید API در پرشیا داب</span>
+          <span id="guideApiBadge" class="status-tag tag-warn">کلید ثبت نشده</span>
+        </div>
+        <div class="api-form">
+          <input type="password" id="guideApiInput" placeholder="AIzaSy..." dir="ltr" autocomplete="off" />
+          <button id="guideEyeBtn" class="btn-ghost" type="button">نمایش</button>
+          <button id="guideSaveBtn" class="btn-primary" type="button">ذخیره کلید ✓</button>
+        </div>
+        <p id="guideSaveMsg" class="save-msg"></p>
+      </div>
+
+      <div class="info-note">
+        <strong>امنیت و حریم خصوصی:</strong> کلید API شما فقط به‌صورت محلی در حافظه مرورگر خودتان (<code>chrome.storage.local</code>) ذخیره می‌شود و به هیچ سرور واسطی ارسال نمی‌گردد. در صورت اتصال از ایران، برای ارتباط با سرورهای گوگل روشن بودن ابزار تغییر IP (VPN با لوکیشن مجاز) لازم است.
+      </div>
+    </section>
+
+    <!-- بخش ۲: راهنمای استفاده از قابلیت‌ها -->
+    <section class="features-grid">
+      <article class="card">
+        <div class="feat-icon">🎙️</div>
+        <h3>۱. دوبله زنده و همگام یوتیوب</h3>
+        <ul class="bullet-list">
+          <li>یک ویدیو در <strong>YouTube</strong> باز کنید و روی آیکون <strong>پرشیا داب</strong> در نوار بالای مرورگر کلیک کنید.</li>
+          <li>روی <strong>گوی آبی مرکزی</strong> بزنید؛ ظرف ۱ تا ۲ ثانیه دوبله فارسی با <strong>شبیه‌سازی صدای گوینده اصلی</strong> آغاز می‌شود.</li>
+          <li>با روشن بودن <strong>«قفل سینک»</strong>، دوبله با توقف (Pause)، جلو/عقب زدن (Seek) و سرعت ویدیو هماهنگ می‌ماند.</li>
+          <li>با اسلایدر <strong>«صدای ویدیو»</strong> می‌توانید میزان صدای موسیقی و فضای پس‌زمینه را دلخواه تنظیم کنید.</li>
+          <li>دکمه <strong>«زیرنویس»</strong> متن فارسی دوبله را همزمان روی ویدیو (حتی در حالت تمام‌صفحه) نمایش می‌دهد.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="feat-icon">⬇️</div>
+        <h3>۲. دانلودر خودکار HLS (بدون پیست لینک)</h3>
+        <ul class="bullet-list">
+          <li>وارد هر وب‌سایتی شوید که ویدیو پخش می‌کند (سایت‌های آموزشی، پخش آنلاین و استریم‌های HLS).</li>
+          <li>ویدیو را پخش کنید و روی آیکون دانلود (<code>⬇</code>) در نوار بالای پنجره پرشیا داب بزنید.</li>
+          <li>پرشیا داب <strong>به‌صورت خودکار</strong> تب و تمام فریم‌ها را اسکن کرده و کیفیت‌های موجود (مثل <code>1080p</code>، <code>720p</code> و...) را نمایش می‌دهد.</li>
+          <li>با یک کلیک روی کیفیت دلخواه، فایل کامل ویدیو در پس‌زمینه دانلود و در پوشه <code>Downloads</code> ذخیره می‌شود.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="feat-icon">🖼️</div>
+        <h3>۳. تصویر در تصویر (Picture-in-Picture)</h3>
+        <ul class="bullet-list">
+          <li>روی آیکون <strong>PiP</strong> در نوار بالای پرشیا داب کلیک کنید یا در هر سایتی کلیدهای <kbd>Alt</kbd> + <kbd>P</kbd> را فشار دهید.</li>
+          <li>در یوتیوب همچنین یک دکمه اختصاصی PiP در نوار کنترل پایین پلیر اضافه شده است.</li>
+          <li>حتی هنگام کار با تب‌ها و برنامه‌های دیگر، ویدیو شناور می‌ماند و <strong>دوبله زنده بدون قطعی ادامه می‌یابد</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="feat-icon">🛠️</div>
+        <h3>۴. نکات مهم و رفع مشکلات سریع</h3>
+        <ul class="bullet-list">
+          <li><strong>خطای اتصال یا کد 1008:</strong> صحت کلید API و روشن بودن VPN با لوکیشن پشتیبانی‌شده توسط Google AI Studio را بررسی کنید.</li>
+          <li><strong>تغییر صدای دوبلور:</strong> از منوی تنظیمات (<code>⚙️</code>) می‌توانید بین <em>«شبیه‌سازی صدای گوینده»</em> و صداهای آماده مثل <code>Kore</code>، <code>Puck</code> و <code>Zephyr</code> انتخاب کنید.</li>
+          <li><strong>محدودیت DRM در دانلودر:</strong> ویدیوهای دارای قفل سخت‌افزاری DRM (مثل Widevine) قابل دانلود نیستند و پیام واضح نمایش داده می‌شود.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        رفتن به یوتیوب و شروع تجربه پرشیا داب ▶
+      </a>
+      <p>پرشیا داب (PersiaDub) v1.0.0 · منتشرشده با مجوز متن‌باز MIT</p>
+    </footer>
+  </div>
+
+  <script src="guide.js"></script>
+</body>
+</html>

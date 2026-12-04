@@ -1,0 +1,73 @@
+#persiadub-sub {
+  position: absolute !important;
+  bottom: 70px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  max-width: min(82%, 760px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 9px 16px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(4, 7, 18, 0.88), rgba(11, 23, 62, 0.86)) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34, 211, 238, 0.42) !important;
+  box-shadow: 0 8px 30px rgba(28, 57, 187, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.16) !important;
+  color: #f8fafc !important;
+  font-family: 'Vazirmatn', 'IRANSansX', 'Segoe UI', Tahoma, sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+  text-align: right !important;
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  pointer-events: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+}
+
+#persiadub-sub.pd-sub-fixed {
+  position: fixed !important;
+  bottom: 86px !important;
+}
+
+#persiadub-sub.pd-sub-hidden {
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(8px) !important;
+}
+
+#persiadub-sub .pd-sub-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 7px !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(135deg, #1c39bb, #00b8a9) !important;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.45) !important;
+}
+
+#persiadub-sub .pd-sub-txt {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+  word-break: break-word !important;
+}
+
+.persiadub-yt-pip-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  opacity: 0.9 !important;
+  transition: color 0.2s ease, transform 0.15s ease !important;
+}
+
+.persiadub-yt-pip-btn:hover {
+  color: #22d3ee !important;
+  opacity: 1 !important;
+  transform: scale(1.06) !important;
+}

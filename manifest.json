@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "پرشیا داب · PersiaDub",
+  "short_name": "پرشیا داب",
+  "version": "1.0.0",
+  "description": "دوبله زنده و همگام یوتیوب به فارسی با Gemini 4 Live Translate، زیرنویس فارسی، تصویر در تصویر (PiP) و دانلودر خودکار HLS با تم مشکی و آبی ایرانی",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "webRequest",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "پرشیا داب · PersiaDub"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-pip": {
+      "suggested_key": {
+        "default": "Alt+P",
+        "mac": "Alt+P"
+      },
+      "description": "فعال یا غیرفعال کردن حالت تصویر در تصویر (Picture-in-Picture)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
